@@ -1,17 +1,18 @@
+import os
+#import sys
+import re
 import numpy as np
 import netCDF4
-import os
-import sys
-import re
-import matplotlib.pyplot as plt
+#import matplotlib.pyplot as plt
 import pandas as pd
 # import argparse
 # import pygthm modules
 #sys.path.append('src')
-from . import utilities 
+from . import utilities
 
 def greens_law(poi_dep, nomin_d=None):
     '''
+    Green's law scaling factor for tsunami wave height based on depth.
     '''
     if nomin_d is None:
         nomin_d = 1.
@@ -41,6 +42,7 @@ def safe_float(val):
 
 def read_mesh_file_dims(subduction):
     '''
+    mesh file dimensions
     '''
     mesh_file = os.path.join('data', 'meshes/' + subduction + '_Ntot_Nstrike_Ndip.dat')
     n_tot, n_strike, n_dip = np.loadtxt(mesh_file, unpack=True, dtype='int')
@@ -49,6 +51,7 @@ def read_mesh_file_dims(subduction):
 
 def read_rupture_file(rupt_file):
     '''
+    Read rupture file and extract relevant data.
     '''
     with netCDF4.Dataset(rupt_file) as rupture_file:
        
@@ -69,6 +72,7 @@ def read_rupture_file(rupt_file):
 
 def mesh_index_conversion(mesh_index, n_strike, n_dip):
     '''
+    Convert mesh index strings to remapped integer indices.
     '''
     mesh_index_converted = []
     for row in mesh_index:
@@ -87,6 +91,7 @@ def mesh_index_conversion(mesh_index, n_strike, n_dip):
 
 def slip_conversion(slip_string):
     '''
+    Convert slip strings to lists of floats.
     '''
     split_pattern = re.compile(r'[\s,_]+')
     slip = []
@@ -107,7 +112,7 @@ def slip_conversion(slip_string):
 
 def define_mih_thresholds(mih_thresholds_file=None):
     '''
-    Threshold for hc
+    Threshold for hc.
     '''
     if mih_thresholds_file is not None:
         mih_thresholds = np.load('mih_thresholds.npy', allow_pickle=True)
@@ -127,6 +132,7 @@ def define_mih_thresholds(mih_thresholds_file=None):
 
 def get_scenarios_mih(subduction, scenario_id, mesh_index_converted, slip, big_eta_redux, gl):
     '''
+    Calculate the maximum tsunami height for each scenario.
     '''
     str_eta = big_eta_redux[:,0]
 
@@ -156,14 +162,17 @@ def get_scenarios_mih(subduction, scenario_id, mesh_index_converted, slip, big_e
 
         if ts_combined is not None:
             #h_max_list[i] = np.max(ts_combined * gl)
-             h_max_list[i] = np.max(ts_combined)
-             h_max_list_gl[i] = np.max(ts_combined * gl)
+            h_max_list[i] = np.max(ts_combined)
+            h_max_list_gl[i] = np.max(ts_combined * gl)
 
     return h_max_list, h_max_list_gl
 
 
 
 def run(args):
+    '''
+    main run function
+    '''
 
     # variables from command line parser
     subduction = args.subd

@@ -1,12 +1,7 @@
-import numpy as np
-from shapely.geometry import Polygon
-import matplotlib.pyplot as plt
-import pandas as pd
 import ast
 import os
 import json
 import glob
-import matplotlib.colors as mcolors
 import re
 
 import sys
@@ -14,6 +9,11 @@ import time
 import argparse
 import pickle
 
+import numpy as np
+import pandas as pd
+from shapely.geometry import Polygon
+import matplotlib.pyplot as plt
+import matplotlib.colors as mcolors
 
 def get_idx_poi(poi_id, pois_file):
     """
@@ -47,6 +47,7 @@ def get_idx_poi(poi_id, pois_file):
 
 def greens_functions_db(poi_idx, gf_path, subduction, n_timesteps):
     '''
+    Green's functions database for a given point of interest (POI) index, subduction zone.
     '''
 
     gf_subfaults_path = os.path.join(gf_path, subduction, 'GF2')
